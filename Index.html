@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <title>Cartas de Navidad — Crea tu carta</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+  <main class="page">
+    <header class="masthead">
+      <div class="eyebrow">Un detalle hecho con cariño</div>
+      <h1>Cartas de Navidad</h1>
+      <p>Escribe un mensaje especial y compártelo con quienes más quieres.</p>
+    </header>
+
+    <div class="workspace">
+      <section class="panel editor-panel" aria-labelledby="editor-heading">
+        <h2 class="panel-heading" id="editor-heading"><span aria-hidden="true">✍️</span> Diseña tu carta</h2>
+        <div class="field">
+          <label for="recipient">¿Para quién es?</label>
+          <input id="recipient" type="text" maxlength="60" placeholder="Ej. Querida familia">
+        </div>
+        <div class="field">
+          <label for="message">Tu mensaje</label>
+          <textarea id="message" maxlength="1800" placeholder="Escribe aquí tus buenos deseos para esta Navidad..."></textarea>
+          <p class="field-hint">Tu mensaje aparece en la vista previa al instante.</p>
+        </div>
+        <div class="field">
+          <label for="signature">De parte de</label>
+          <input id="signature" type="text" maxlength="60" placeholder="Escribe tu nombre">
+        </div>
+        <div class="field">
+          <label for="photo-input">Foto opcional</label>
+          <input id="photo-input" type="file" accept="image/*">
+          <p class="field-hint">Elige una foto y acomódala dentro del marco circular antes de añadirla.</p>
+          <div class="photo-controls" id="photo-controls" hidden>
+            <button class="remove-photo-button" id="open-photo-crop-button" type="button">Ajustar recorte</button>
+            <button class="remove-photo-button" id="remove-photo-button" type="button">Quitar foto</button>
+          </div>
+        </div>
+
+        <div class="option-section">
+          <label for="design-style">Diseño (40 opciones)</label>
+          <select id="design-style"></select>
+          <div class="design-preview" id="design-preview" aria-live="polite">
+            <span class="design-preview-icon" id="design-preview-icon" aria-hidden="true">🎄</span>
+            <span class="design-preview-name" id="design-preview-name">Diseño 1 de 40 · Clásico de Nochebuena</span>
+          </div>
+        </div>
+
+        <div class="select-row">
+          <div>
+            <label for="border-style">Borde (50 opciones)</label>
+            <select id="border-style"></select>
+          </div>
+          <div>
+            <label for="font-style">Tipografía (20)</label>
+            <select id="font-style"></select>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button class="action-button button-primary" id="download-button" type="button">⬇ Descargar PDF</button>
+          <button class="action-button button-secondary" id="download-image-button" type="button">🖼 Descargar PNG</button>
+          <button class="action-button button-secondary" id="print-button" type="button">🖨 Imprimir</button>
+        </div>
+        <p class="print-note" id="download-status" aria-live="polite">La descarga en PNG y PDF conserva el diseño de la vista previa.</p>
+      </section>
+
+      <section class="panel preview-panel" aria-labelledby="preview-heading">
+        <div class="preview-topline">
+          <h2 class="panel-heading" id="preview-heading"><span aria-hidden="true">💌</span> Vista previa</h2>
+          <span class="live-badge">En vivo</span>
+        </div>
+        <article class="letter" id="letter" aria-label="Vista previa de tu carta navideña">
+          <div class="letter-inner">
+            <div class="letter-emblem" aria-hidden="true">✦ ❄ ✦</div>
+            <div class="letter-date" id="letter-date"></div>
+            <div class="letter-photo-frame" id="letter-photo-frame" aria-label="Foto circular de la carta" hidden>
+              <img id="letter-photo" alt="Foto añadida a la carta">
+            </div>
+            <h3 class="letter-title">Feliz Navidad</h3>
+            <p class="letter-recipient" id="letter-recipient">Querida familia:</p>
+            <p class="letter-message" id="letter-message">Que esta Navidad llene tu hogar de alegría, amor y momentos inolvidables. Te deseo unas fiestas maravillosas y un año nuevo lleno de esperanza.</p>
+            <p class="letter-signoff">Con mucho cariño,</p>
+            <div class="letter-signature" id="letter-signature">Tu nombre</div>
+            <div class="letter-footer">PAZ · AMOR · FELICIDAD</div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <div class="photo-crop-modal" id="photo-crop-modal" role="dialog" aria-modal="true"
+       aria-labelledby="crop-heading" hidden>
+    <div class="photo-crop-dialog">
+      <header class="crop-header">
+        <div>
+          <h2 class="crop-title" id="crop-heading">Ajusta tu foto</h2>
+          <p class="crop-header-note">Mueve la imagen para elegir qué parte aparecerá en tu carta.</p>
+        </div>
+        <button class="crop-close-button" id="cancel-photo-crop-button" type="button">Cancelar</button>
+      </header>
+      <div class="crop-stage" id="crop-stage" tabindex="0"
+           aria-label="Área para mover la foto. Usa las flechas del teclado para acomodarla.">
+        <img id="crop-image" alt="" aria-hidden="true">
+        <div class="crop-window" aria-hidden="true"></div>
+        <div class="crop-instructions">↔ Arrastra la imagen o usa las teclas de dirección para cambiarla de posición</div>
+      </div>
+      <div class="crop-zoom-controls">
+        <button class="crop-zoom-button" id="photo-zoom-out" type="button" aria-label="Alejar foto">−</button>
+        <input id="photo-zoom" type="range" min="1" max="3" step="0.05" value="1" aria-label="Acercar o alejar foto">
+        <span class="crop-zoom-value" id="photo-zoom-value">100%</span>
+        <button class="crop-zoom-button" id="photo-zoom-in" type="button" aria-label="Acercar foto">+</button>
+      </div>
+      <div class="crop-actions">
+        <button class="crop-action-button" id="cancel-photo-crop-action" type="button">Cancelar</button>
+        <button class="crop-action-button crop-action-button-primary" id="confirm-photo-crop-button" type="button">Usar esta foto</button>
+      </div>
+    </div>
+  </div>
+<script src="assets/js/script.js"></script>
+</body>
+</html>
