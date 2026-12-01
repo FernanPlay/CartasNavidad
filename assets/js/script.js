@@ -17,12 +17,11 @@
       var cropImage = document.getElementById("crop-image");
       var photoZoomValue = document.getElementById("photo-zoom-value");
       var snowContainer = document.getElementById("snowfall");
+      var pageLoader = document.getElementById("page-loader");
+      var pageContent = document.querySelector(".page");
       var musicToggle = document.getElementById("music-toggle");
       var musicIcon = musicToggle.querySelector("span");
-      var backgroundMusic = [
-        document.getElementById("background-music-one"),
-        document.getElementById("background-music-two")
-      ];
+      var backgroundMusic = document.getElementById("background-music-one");
       var designSelect = document.getElementById("design-style");
       var borderSelect = document.getElementById("border-style");
       var fontSelect = document.getElementById("font-style");
@@ -47,28 +46,51 @@
       var cropIsNewPhoto = false;
       var cropDrag = null;
       var musicMuted = false;
+      var musicPlayPending = false;
+      var loadingFallback;
+
+      function hidePageLoader() {
+        if (pageLoader.classList.contains("is-hidden")) {
+          return;
+        }
+        window.clearTimeout(loadingFallback);
+        pageLoader.classList.add("is-hidden");
+        pageLoader.setAttribute("aria-hidden", "true");
+        pageContent.setAttribute("aria-busy", "false");
+      }
+
+      loadingFallback = window.setTimeout(hidePageLoader, 10000);
+      window.addEventListener("load", function () {
+        window.setTimeout(hidePageLoader, 650);
+      });
 
       function startBackgroundMusic() {
-        backgroundMusic.forEach(function (audio) {
-          audio.volume = 1;
-          var playback = audio.play();
-          if (playback) {
-            playback.catch(function (error) {
-              if (error.name !== "NotAllowedError") {
-                console.error("No se pudo reproducir la música de fondo.", error);
-              }
-            });
-          }
-        });
+        if (musicPlayPending || !backgroundMusic.paused) {
+          return;
+        }
+        musicPlayPending = true;
+        backgroundMusic.volume = 1;
+        backgroundMusic.muted = musicMuted;
+        var playback = backgroundMusic.play();
+        if (playback) {
+          playback.then(function () {
+            musicPlayPending = false;
+          }).catch(function (error) {
+            musicPlayPending = false;
+            if (error.name !== "NotAllowedError") {
+              console.error("No se pudo reproducir la música de fondo.", error);
+            }
+          });
+        } else {
+          musicPlayPending = false;
+        }
       }
 
       function updateMusicButton() {
         musicIcon.textContent = musicMuted ? "🔇" : "🔊";
         musicToggle.setAttribute("aria-label", musicMuted ? "Activar música" : "Silenciar música");
         musicToggle.setAttribute("aria-pressed", String(musicMuted));
-        backgroundMusic.forEach(function (audio) {
-          audio.muted = musicMuted;
-        });
+        backgroundMusic.muted = musicMuted;
       }
 
       musicToggle.addEventListener("click", function () {

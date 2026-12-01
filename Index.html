@@ -5,12 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123c35">
   <title>Cartas de Navidad — Crea tu carta</title>
+  <link rel="icon" type="image/svg+xml" href="assets/imagen/logo.svg">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <div class="page-loader" id="page-loader" role="status" aria-live="polite">
+    <div class="loading-card">
+      <img class="loading-logo" src="assets/imagen/logo.svg" alt="">
+      <span class="loading-snowflake" aria-hidden="true">❄</span>
+      <p class="loading-title">Cargando la magia navideña</p>
+      <p class="loading-message">Preparando tu carta...</p>
+      <div class="loading-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
   <div class="snowfall" id="snowfall" aria-hidden="true"></div>
-  <main class="page">
+  <main class="page" aria-busy="true">
     <header class="masthead">
+      <img class="site-logo" src="assets/imagen/logo.svg" alt="Logo de Cartas de Navidad">
       <div class="eyebrow">Un detalle hecho con cariño</div>
       <h1>Cartas de Navidad</h1>
       <p>Escribe un mensaje especial y compártelo con quienes más quieres.</p>
@@ -93,6 +104,7 @@
       </section>
     </div>
   </main>
+  <footer class="site-footer">Hecho por Fernando</footer>
 
   <div class="photo-crop-modal" id="photo-crop-modal" role="dialog" aria-modal="true"
        aria-labelledby="crop-heading" hidden>
@@ -122,8 +134,7 @@
       </div>
     </div>
   </div>
-  <audio id="background-music-one" src="assets/mp3/music1.mp3" autoplay loop preload="auto" aria-hidden="true"></audio>
-  <audio id="background-music-two" src="assets/mp3/music2.mp3" autoplay loop preload="auto" aria-hidden="true"></audio>
+  <audio id="background-music-one" src="assets/mp3/music1.mp3" loop preload="auto" aria-hidden="true"></audio>
   <button class="music-toggle" id="music-toggle" type="button" aria-label="Silenciar música" aria-pressed="false">
     <span aria-hidden="true">🔊</span>
   </button>
