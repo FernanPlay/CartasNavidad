@@ -17,6 +17,12 @@
       var cropImage = document.getElementById("crop-image");
       var photoZoomValue = document.getElementById("photo-zoom-value");
       var snowContainer = document.getElementById("snowfall");
+      var musicToggle = document.getElementById("music-toggle");
+      var musicIcon = musicToggle.querySelector("span");
+      var backgroundMusic = [
+        document.getElementById("background-music-one"),
+        document.getElementById("background-music-two")
+      ];
       var designSelect = document.getElementById("design-style");
       var borderSelect = document.getElementById("border-style");
       var fontSelect = document.getElementById("font-style");
@@ -40,6 +46,39 @@
       var cropPositionY = 0.5;
       var cropIsNewPhoto = false;
       var cropDrag = null;
+      var musicMuted = false;
+
+      function startBackgroundMusic() {
+        backgroundMusic.forEach(function (audio) {
+          audio.volume = 1;
+          var playback = audio.play();
+          if (playback) {
+            playback.catch(function (error) {
+              if (error.name !== "NotAllowedError") {
+                console.error("No se pudo reproducir la música de fondo.", error);
+              }
+            });
+          }
+        });
+      }
+
+      function updateMusicButton() {
+        musicIcon.textContent = musicMuted ? "🔇" : "🔊";
+        musicToggle.setAttribute("aria-label", musicMuted ? "Activar música" : "Silenciar música");
+        musicToggle.setAttribute("aria-pressed", String(musicMuted));
+        backgroundMusic.forEach(function (audio) {
+          audio.muted = musicMuted;
+        });
+      }
+
+      musicToggle.addEventListener("click", function () {
+        musicMuted = !musicMuted;
+        updateMusicButton();
+        startBackgroundMusic();
+      });
+      document.addEventListener("pointerdown", startBackgroundMusic);
+      document.addEventListener("keydown", startBackgroundMusic);
+      startBackgroundMusic();
 
       var designCategories = [
         {

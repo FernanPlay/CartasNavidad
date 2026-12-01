@@ -27,6 +27,25 @@
     button, input, textarea, select { font: inherit; }
     button { cursor: pointer; }
 
+    .music-toggle {
+      position: fixed;
+      z-index: 5;
+      right: 20px;
+      bottom: 20px;
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .7);
+      border-radius: 50%;
+      color: #fffaf0;
+      background: var(--forest);
+      box-shadow: 0 4px 16px rgba(4, 24, 20, .3);
+      font-size: 1.35rem;
+    }
+    .music-toggle:hover { background: var(--forest-dark); }
+    .music-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
     .snowfall {
       position: fixed;
       z-index: 0;
@@ -456,7 +475,7 @@
     @media print {
       @page { size: A4; margin: 14mm; }
       body { min-width: 0; background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-      .snowfall, .masthead, .editor-panel, .preview-topline, .print-note { display: none !important; }
+      .snowfall, .masthead, .editor-panel, .preview-topline, .print-note, .music-toggle { display: none !important; }
       .page { width: 100%; margin: 0; padding: 0; }
       .workspace { display: block; }
       .preview-panel { position: static; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
